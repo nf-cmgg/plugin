@@ -45,11 +45,19 @@ class SessionFetcher {
     }
 
     static List<Map<String, Object>> getInputSamplesheetList(Session session) {
-        String samplesheetLocation = session?.params?.get('input', null)
+        Object samplesheetLocation = session?.params?.get('input', null)
         if (!samplesheetLocation) {
             return []
         }
-        Path samplesheetPath = Nextflow.file(samplesheetLocation) as Path
+        Path samplesheetPath
+        if (samplesheetLocation in String) {
+            samplesheetPath = Nextflow.file(samplesheetLocation) as Path
+        } else if (samplesheetLocation in Path) {
+            samplesheetPath = samplesheetLocation as Path
+        } else {
+            log.error('Invalid input for samplesheet location')
+            return []
+        }
         List<Map<String, Object>> samplesheetList = FilesHelper.readFile(samplesheetPath)
         // Add samples from flowcells to samplesheet input (only applicable for preprocessing)
         List<Map<String, Object>> flowcellSamples = []

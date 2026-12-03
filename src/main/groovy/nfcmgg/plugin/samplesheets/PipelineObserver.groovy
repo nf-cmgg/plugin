@@ -68,10 +68,14 @@ class PipelineObserver implements TraceObserverV2 {
 
     @Override
     void onFlowCreate(Session session) {
+        this.session = session
+    }
+
+    @Override
+    void onFlowBegin() {
         this.location = this.location ?: getSamplesheetOutdir(session)
         this.inputData = getInputSamplesheetList(session)
         this.samples = inputData*.get(worksheet.idField).findAll { sample -> sample != null }.toSet() as Set<String>
-        this.session = session
         log.info("Samplesheets will be generated in '$location'")
     }
 
