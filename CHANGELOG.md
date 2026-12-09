@@ -1,3 +1,10 @@
+## 0.5.1
+
+1. Some stability fixes on startup of the plugin (mainly considering defaults of parameters not being read correctly)
+2. Empty lists on file transpose are now properly skipped instead of throwing an error
+3. Fixed a NullPointerException when there is no `output` block in the worksheet
+4. Fixed an issue where the `values` block didn't have proper access to the values from the `output` and `metrics` block
+
 ## 0.5.0
 
 1. Made the `output` section of the worksheet optional. This is especially useful for pipelines that perform quality checking.

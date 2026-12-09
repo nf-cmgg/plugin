@@ -68,10 +68,14 @@ class PipelineObserver implements TraceObserverV2 {
 
     @Override
     void onFlowCreate(Session session) {
+        this.session = session
+    }
+
+    @Override
+    void onFlowBegin() {
         this.location = this.location ?: getSamplesheetOutdir(session)
         this.inputData = getInputSamplesheetList(session)
         this.samples = inputData*.get(worksheet.idField).findAll { sample -> sample != null }.toSet() as Set<String>
-        this.session = session
         log.info("Samplesheets will be generated in '$location'")
     }
 
@@ -80,7 +84,7 @@ class PipelineObserver implements TraceObserverV2 {
         String targetName = event.target.name
         String targetPath = event.target.toUriString()
 
-        WorksheetOutput.Field field = worksheet.output.matchingField(targetName)
+        WorksheetOutput.Field field = worksheet.output?.matchingField(targetName)
         if (field) {
             String sample = safeGetSampleFromPath(targetName)
             entries[sample].append(field.key, targetPath)
@@ -98,7 +102,13 @@ class PipelineObserver implements TraceObserverV2 {
     @Override
     void onFlowComplete() {
         if (session.success) {
-            worksheet.samplesheets.publishSamplesheets(entries, location, session.params)
+            Map<String, OutputEntry> valueDefinedEntries = entries.collectEntries { key, val ->
+                Map<String, Object> valueMap = worksheet.values ?
+                    worksheet.values.convert(val.values, session.params) :
+                    val.values
+                [key, new OutputEntry(valueMap)]
+            }
+            worksheet.samplesheets.publishSamplesheets(valueDefinedEntries, location, session.params)
         }
     }
 
@@ -111,7 +121,7 @@ class PipelineObserver implements TraceObserverV2 {
     private Map<String, Object> getDefaultValuesForSample(String sample) {
         Map<String,Object> sampleData = inputData.find { entry -> entry.get(worksheet.idField, '') == sample } ?: [:]
         Map<String, Object> inputMap = worksheet.input.convert(sampleData)
-        return worksheet.values?.convert(inputMap, session.params) ?: inputMap
+        return inputMap
     }
 
     /**
