@@ -102,7 +102,13 @@ class PipelineObserver implements TraceObserverV2 {
     @Override
     void onFlowComplete() {
         if (session.success) {
-            worksheet.samplesheets.publishSamplesheets(entries, location, session.params)
+            Map<String, OutputEntry> valueDefinedEntries = entries.collectEntries { key, val ->
+                Map<String, Object> valueMap = worksheet.values ?
+                    worksheet.values.convert(val.values, session.params) :
+                    val.values
+                [key, new OutputEntry(valueMap)]
+            }
+            worksheet.samplesheets.publishSamplesheets(valueDefinedEntries, location, session.params)
         }
     }
 
@@ -115,7 +121,7 @@ class PipelineObserver implements TraceObserverV2 {
     private Map<String, Object> getDefaultValuesForSample(String sample) {
         Map<String,Object> sampleData = inputData.find { entry -> entry.get(worksheet.idField, '') == sample } ?: [:]
         Map<String, Object> inputMap = worksheet.input.convert(sampleData)
-        return worksheet.values?.convert(inputMap, session.params) ?: inputMap
+        return inputMap
     }
 
     /**
