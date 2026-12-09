@@ -1,3 +1,8 @@
+## 0.5.1
+
+1. Some stability fixes on startup of the plugin (mainly considering defaults of parameters not being read correctly)
+2. Empty lists on file transpose are now properly skipped instead of throwing an error
+
 ## 0.5.0
 
 1. Made the `output` section of the worksheet optional. This is especially useful for pipelines that perform quality checking.
