@@ -2,6 +2,7 @@
 
 1. Some stability fixes on startup of the plugin (mainly considering defaults of parameters not being read correctly)
 2. Empty lists on file transpose are now properly skipped instead of throwing an error
+3. Fixed a NullPointerException when there is no `output` block in the worksheet
 
 ## 0.5.0
 

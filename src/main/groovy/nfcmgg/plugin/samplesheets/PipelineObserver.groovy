@@ -84,7 +84,7 @@ class PipelineObserver implements TraceObserverV2 {
         String targetName = event.target.name
         String targetPath = event.target.toUriString()
 
-        WorksheetOutput.Field field = worksheet.output.matchingField(targetName)
+        WorksheetOutput.Field field = worksheet.output?.matchingField(targetName)
         if (field) {
             String sample = safeGetSampleFromPath(targetName)
             entries[sample].append(field.key, targetPath)
