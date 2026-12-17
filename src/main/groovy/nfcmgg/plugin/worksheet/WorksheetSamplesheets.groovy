@@ -170,6 +170,9 @@ class WorksheetSamplesheets {
                         Object realValue = value
                         if (value in List) {
                             List<Object> listValue = value as List<Object>
+                            if (listValue.isEmpty()) {
+                                return null
+                            }
                             if (listValue.size() > 1) {
                                 listValue.sort()
                                 listValue.eachWithIndex { Object listValueItem, int index ->
