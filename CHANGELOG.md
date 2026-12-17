@@ -1,3 +1,7 @@
+## 0.5.2
+
+1. To prevent race conditions, the plugin now only parses the output files when the pipeline has been completed.
+
 ## 0.5.1
 
 1. Some stability fixes on startup of the plugin (mainly considering defaults of parameters not being read correctly)
