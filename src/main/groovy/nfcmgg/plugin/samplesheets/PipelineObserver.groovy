@@ -20,12 +20,13 @@ import static nfcmgg.plugin.utils.SessionFetcher.getSamplesheetOutdir
 import static nfcmgg.plugin.utils.SessionFetcher.getInputSamplesheetList
 
 import nfcmgg.plugin.worksheet.Worksheet
+import nfcmgg.plugin.worksheet.WorksheetMetrics
 import nfcmgg.plugin.worksheet.WorksheetOutput
 
 import groovy.util.logging.Slf4j
 import groovy.transform.CompileStatic
 
-import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.nio.file.Path
 
 import nextflow.Session
@@ -39,7 +40,9 @@ import nextflow.trace.event.FilePublishEvent
 @CompileStatic
 class PipelineObserver implements TraceObserverV2 {
 
-    Map<String, OutputEntry> entries = new ConcurrentHashMap<>()
+    Map<String, OutputEntry> entries = [:]
+
+    final Queue<FilePublishEvent> publishEvents = new ConcurrentLinkedQueue<>()
 
     // Location where the samplesheets should be generated
     Path location
@@ -81,6 +84,37 @@ class PipelineObserver implements TraceObserverV2 {
 
     @Override
     void onFilePublish(FilePublishEvent event) {
+        if (event != null) {
+            publishEvents.add(event)
+        }
+    }
+
+    @Override
+    void onFlowComplete() {
+        if (session.success) {
+            processPublishedEvents()
+            Map<String, OutputEntry> valueDefinedEntries = entries.collectEntries { key, val ->
+                Map<String, Object> valueMap = worksheet.values ?
+                    worksheet.values.convert(val.values, session.params) :
+                    val.values
+                [key, new OutputEntry(valueMap)]
+            }
+            worksheet.samplesheets.publishSamplesheets(valueDefinedEntries, location, session.params)
+        }
+    }
+
+    private void processPublishedEvents() {
+        FilePublishEvent event = publishEvents.poll()
+        while (event != null) {
+            processPublishedEvent(event)
+            event = publishEvents.poll()
+        }
+    }
+
+    private void processPublishedEvent(FilePublishEvent event) {
+        if (event.target == null) {
+            return
+        }
         String targetName = event.target.name
         String targetPath = event.target.toUriString()
 
@@ -90,25 +124,20 @@ class PipelineObserver implements TraceObserverV2 {
             entries[sample].append(field.key, targetPath)
         }
 
-        worksheet.metrics?.matchingFields(targetName).each { metric ->
-            Map<String, Object> metricData = metric.convert(targetPath)
-            metricData.each { String sample, Object value ->
-                addSampleIfMissing(sample)
-                entries[sample].add(metric.key, value)
+        worksheet.metrics?.matchingFields(targetName)?.each { WorksheetMetrics.Field metric ->
+            try {
+                Map<String, Object> metricData = metric.convert(targetPath)
+                metricData.each { String sample, Object value ->
+                    addSampleIfMissing(sample)
+                    entries[sample].add(metric.key, value)
+                }
+            /* groovylint-disable-next-line CatchException */
+            } catch (Exception e) {
+                log.error(
+                    "Failed to process metric '${metric.key}' from '${targetPath}': ${e.message}",
+                    e
+                )
             }
-        }
-    }
-
-    @Override
-    void onFlowComplete() {
-        if (session.success) {
-            Map<String, OutputEntry> valueDefinedEntries = entries.collectEntries { key, val ->
-                Map<String, Object> valueMap = worksheet.values ?
-                    worksheet.values.convert(val.values, session.params) :
-                    val.values
-                [key, new OutputEntry(valueMap)]
-            }
-            worksheet.samplesheets.publishSamplesheets(valueDefinedEntries, location, session.params)
         }
     }
 
