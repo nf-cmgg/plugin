@@ -280,10 +280,10 @@ class WorksheetSamplesheets {
                 )
             }
             type = fieldValue?.get('type')?.toString() ?: ''
-            if (type != '' && !(type in ['string', 'integer', 'float', 'boolean'])) {
+            if (type != '' && !(type in ['string', 'integer', 'float', 'boolean', 'list', 'map'])) {
                 errors.error(
                     "Invalid type '${type}' for samplesheet field '${key}'. " +
-                    'Expected one of: string, integer, float, boolean'
+                    'Expected one of: string, integer, float, boolean, list, map'
                 )
             }
         }
@@ -301,6 +301,10 @@ class WorksheetSamplesheets {
                             return value as Boolean
                         case 'string':
                             return value as String
+                        case 'list':
+                            return value as List
+                        case 'map':
+                            return value as Map
                     }
                 /* groovylint-disable-next-line CatchException */
                 } catch (Exception e) {

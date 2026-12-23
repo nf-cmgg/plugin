@@ -43,7 +43,7 @@
             },
             "type": {
               "type": "string",
-              "enum": ["string", "integer", "boolean", "float"],
+              "enum": ["string", "integer", "boolean", "float", "list", "map"],
               "description": "The type of the value in the samplesheet. By default this will use the type in the samplesheet.\nKeep in mind that CSV and TSV samplesheet will always have 'string' as the type for the values in it."
             },
             "description": {
@@ -187,7 +187,14 @@
                   },
                   "type": {
                     "type": "string",
-                    "enum": ["string", "integer", "float", "boolean"],
+                    "enum": [
+                      "string",
+                      "integer",
+                      "float",
+                      "boolean",
+                      "list",
+                      "map"
+                    ],
                     "description": "The type the output value should be cast to. By default the type of the value will be used"
                   }
                 }

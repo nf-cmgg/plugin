@@ -1,3 +1,7 @@
+## 0.5.3
+
+1. Added support for the `list` and `map` types in the input and samplesheets blocks of the worksheet.
+
 ## 0.5.2
 
 1. To prevent race conditions, the plugin now only parses the output files when the pipeline has been completed.
