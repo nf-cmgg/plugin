@@ -128,10 +128,13 @@
                             "  family: Proband_123456",
                             "  cram: D123456WES.cram",
                             "  crai: D123456WES.cram.crai",
+                            "  labels: &id001 [",
+                            "    ]",
                             "- sample: mtD123456",
                             "  family: mito_family",
                             "  cram: mtD123456.cram",
-                            "  crai: mtD123456.cram.crai"
+                            "  crai: mtD123456.cram.crai",
+                            "  labels: *id001"
                         ]
                     ],
                     [
@@ -203,7 +206,12 @@
                             "- sample: D123456WGS",
                             "  family: Proband_123456",
                             "  cram: D123456WGS.cram",
-                            "  crai: D123456WGS.cram.crai"
+                            "  crai: D123456WGS.cram.crai",
+                            "  labels:",
+                            "  - test",
+                            "  - test2",
+                            "  map_input:",
+                            "    test_key: test_value"
                         ]
                     ],
                     [
@@ -237,7 +245,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-09-30T10:57:36.189149211",
+        "timestamp": "2026-12-23T15:28:22.348293624",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

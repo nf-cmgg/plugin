@@ -28,6 +28,11 @@ input:
   library:
   sex:
     default: U
+  labels:
+    type: list
+    default: []
+  map_input:
+    type: map
 # Define extra values to be added to the input data, possibly based on other input data
 # This can also be used to overwrite values from the samplesheet if necessary
 # - description: A description of the field. (this is not used by the plugin)
@@ -128,7 +133,9 @@ samplesheets:
     fields:
       sample:
       fastq_1:
+        expand: true
       fastq_2:
+        expand: true
       strandedness:
       reads:
         source: clusters
@@ -186,5 +193,7 @@ samplesheets:
         source: family_number
       cram:
       crai:
+      labels:
+      map_input:
 samplesheets_settings:
   split_by: tag

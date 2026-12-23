@@ -62,10 +62,10 @@ class WorksheetInput {
             defaultValue = fieldMap.containsKey('default') ? fieldMap.default : null
             source = fieldMap.source != null ? fieldMap.source as String : key
             final String fieldType = fieldMap.type != null ? fieldMap.type as String : 'string'
-            if (!(fieldType in ['string', 'integer', 'float', 'boolean'])) {
+            if (!(fieldType in ['string', 'integer', 'float', 'boolean', 'list', 'map'])) {
                 errors.error(
                     "Invalid type '${fieldType}' for input field '${key}'. " +
-                    'Expected one of: string, integer, float, boolean'
+                    'Expected one of: string, integer, float, boolean, list, map'
                 )
             }
             type = fieldType
@@ -90,6 +90,10 @@ class WorksheetInput {
                         return value.toString().toFloat()
                     case 'boolean':
                         return value.toString().toBoolean()
+                    case 'list':
+                        return value as List
+                    case 'map':
+                        return value as Map
                 }
             /* groovylint-disable-next-line CatchException */
             } catch (Exception e) {

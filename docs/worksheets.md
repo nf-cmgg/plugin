@@ -96,12 +96,12 @@ Defines how columns from the pipeline input samplesheet become fields the rest o
 
 Each key is the **plugin field name**, meaning that this is the key used later on to use this specific value. Options:
 
-| Option        | Meaning                                                                                                              |
-| ------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `source`      | Column name in the input samplesheet. Defaults to the key.                                                           |
-| `default`     | Used when the column is missing or empty. Defaults to `null`.                                                        |
-| `type`        | Cast to `string`, `integer`, `float`, or `boolean`. Default: `string`. CSV/TSV inputs are always strings until cast. |
-| `description` | Documentation only; ignored at runtime.                                                                              |
+| Option        | Meaning                                                                                                                            |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `source`      | Column name in the input samplesheet. Defaults to the key.                                                                         |
+| `default`     | Used when the column is missing or empty. Defaults to `null`.                                                                      |
+| `type`        | Cast to `string`, `integer`, `float`, `boolean`, `list` or `map`. Default: `string`. CSV/TSV inputs are always strings until cast. |
+| `description` | Documentation only; ignored at runtime.                                                                                            |
 
 ```yaml
 input:
@@ -216,10 +216,11 @@ A list of samplesheets to write when the run finishes. Each entry can contain th
 
 Keys under `fields` are column names in the **output** samplesheet:
 
-| Option   | Meaning                                                        |
-| -------- | -------------------------------------------------------------- |
-| `source` | Plugin data field to take the value from. Defaults to the key. |
-| `type`   | Cast to `string`, `integer`, `float`, or `boolean`.            |
+| Option   | Meaning                                                                                                                                                                                        |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source` | Plugin data field to take the value from. Defaults to the key.                                                                                                                                 |
+| `type`   | Cast to `string`, `integer`, `float`, `boolean`, `list` or `map`. Defaults to the type of the value.                                                                                           |
+| `expand` | Expand list values into multiple samplesheet rows. If multiple fields are to be expanded, the first row will always contain the first value of the sorted lists and so on. Defaults to `false` |
 
 `null` values are omitted from the written samplesheet.
 

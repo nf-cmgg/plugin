@@ -23,6 +23,11 @@
   family_number: Proband_123456
   library: WGS_prep
   sex: M
+  labels:
+    - test
+    - test2
+  map_input:
+    test_key: test_value
 ## A standard DNA sample (WES)
 - id: D123456WES
   samplename: D123456WES
