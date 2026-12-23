@@ -128,10 +128,13 @@
                             "  family: Proband_123456",
                             "  cram: D123456WES.cram",
                             "  crai: D123456WES.cram.crai",
+                            "  labels: &id001 [",
+                            "    ]",
                             "- sample: mtD123456",
                             "  family: mito_family",
                             "  cram: mtD123456.cram",
-                            "  crai: mtD123456.cram.crai"
+                            "  crai: mtD123456.cram.crai",
+                            "  labels: *id001"
                         ]
                     ],
                     [
@@ -182,26 +185,12 @@
                             "  cram: D123456WGS.cram",
                             "  crai: D123456WGS.cram.crai",
                             "  bed: D123456WGS.per-base.bed.gz",
-                            "  bed_index: D123456WGS.per-base.bed.gz.csi",
-                            "- sample: D123456WGS",
-                            "  batch: WGS_prep_M",
-                            "  family: Proband_123456",
-                            "  cram: D123456WGS.cram",
-                            "  crai: D123456WGS.cram.crai",
-                            "  bed: D123456WGS.per-base.bed.gz",
                             "  bed_index: D123456WGS.per-base.bed.gz.csi"
                         ]
                     ],
                     [
                         "nfcmgg_sampletracking_samplesheet.yaml",
                         [
-                            "- sample: D123456WGS",
-                            "  pool: WGS_prep",
-                            "  sample_bam: D123456WGS.cram",
-                            "  sample_bam_index: D123456WGS.cram.crai",
-                            "  snp_bam: snp_D123456WGS.cram",
-                            "  snp_bam_index: snp_D123456WGS.cram.crai",
-                            "  sex: M",
                             "- sample: D123456WGS",
                             "  pool: WGS_prep",
                             "  sample_bam: D123456WGS.cram",
@@ -218,29 +207,16 @@
                             "  family: Proband_123456",
                             "  cram: D123456WGS.cram",
                             "  crai: D123456WGS.cram.crai",
-                            "  labels: test",
-                            "  map_input: &id001",
-                            "    test_key: test_value",
-                            "- sample: D123456WGS",
-                            "  family: Proband_123456",
-                            "  cram: D123456WGS.cram",
-                            "  crai: D123456WGS.cram.crai",
-                            "  labels: test2",
-                            "  map_input: *id001"
+                            "  labels:",
+                            "  - test",
+                            "  - test2",
+                            "  map_input:",
+                            "    test_key: test_value"
                         ]
                     ],
                     [
                         "nfcmgg_vivar_samplesheet.yaml",
                         [
-                            "- id: D123456WGS",
-                            "  organism: Homo sapiens",
-                            "  tag: WGS",
-                            "  binsize: 10",
-                            "  project: test_project",
-                            "  normdup: false",
-                            "  nipt: false",
-                            "  reads: D123456WGS.cram",
-                            "  reads_index: D123456WGS.cram.crai",
                             "- id: D123456WGS",
                             "  organism: Homo sapiens",
                             "  tag: WGS",
@@ -269,7 +245,7 @@
                 ]
             }
         ],
-        "timestamp": "2026-12-23T15:15:36.775481521",
+        "timestamp": "2026-12-23T15:28:22.348293624",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.04.6"

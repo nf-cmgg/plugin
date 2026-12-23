@@ -196,6 +196,11 @@
                       "map"
                     ],
                     "description": "The type the output value should be cast to. By default the type of the value will be used"
+                  },
+                  "expand": {
+                    "type": "boolean",
+                    "description": "Whether to expand lists into multiple samplesheet entries, defaults to false.",
+                    "default": false
                   }
                 }
               }

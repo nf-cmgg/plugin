@@ -167,8 +167,9 @@ class WorksheetSamplesheets {
                 List<Map<String, Object>> multiValues = []
                 Map<String, Object> values = entry.values
                     .collectEntries { String key, Object value ->
+                        Field keyField = fields.find { f -> f.key == key }
                         Object realValue = value
-                        if (value in List) {
+                        if (value in List && keyField?.expand) {
                             List<Object> listValue = value as List<Object>
                             if (listValue.isEmpty()) {
                                 return null
@@ -185,6 +186,8 @@ class WorksheetSamplesheets {
                                 return null
                             }
                             realValue = listValue.first()
+                        } else if (value in List && keyField?.type != 'list' && (value as List<Object>).size() == 1) {
+                            realValue = (value as List<Object>).first()
                         }
                         return [key, realValue]
                     }
@@ -268,6 +271,7 @@ class WorksheetSamplesheets {
         final String key
         final String source
         final String type
+        final boolean expand
 
         Field(String key, Map<String, Object> fieldValue, WorksheetErrors errors, Set<String> dataFields) {
             this.key = key
@@ -286,6 +290,8 @@ class WorksheetSamplesheets {
                     'Expected one of: string, integer, float, boolean, list, map'
                 )
             }
+
+            expand = fieldValue?.get('expand') as Boolean ?: false
         }
 
         Object convert(OutputEntry entry) {

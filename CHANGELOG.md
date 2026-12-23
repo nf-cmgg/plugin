@@ -1,6 +1,7 @@
-## 0.5.3
+## 0.6.0
 
 1. Added support for the `list` and `map` types in the input and samplesheets blocks of the worksheet.
+2. Added the `expand` option to the `fields` section in the `samplesheets` block. This can be used to annotate which lists should be expanded in the samplesheet. The default of this value is `false` so expansion no longer happens by default.
 
 ## 0.5.2
 

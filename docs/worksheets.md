@@ -216,10 +216,11 @@ A list of samplesheets to write when the run finishes. Each entry can contain th
 
 Keys under `fields` are column names in the **output** samplesheet:
 
-| Option   | Meaning                                                                                              |
-| -------- | ---------------------------------------------------------------------------------------------------- |
-| `source` | Plugin data field to take the value from. Defaults to the key.                                       |
-| `type`   | Cast to `string`, `integer`, `float`, `boolean`, `list` or `map`. Defaults to the type of the value. |
+| Option   | Meaning                                                                                                                                                                                        |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `source` | Plugin data field to take the value from. Defaults to the key.                                                                                                                                 |
+| `type`   | Cast to `string`, `integer`, `float`, `boolean`, `list` or `map`. Defaults to the type of the value.                                                                                           |
+| `expand` | Expand list values into multiple samplesheet rows. If multiple fields are to be expanded, the first row will always contain the first value of the sorted lists and so on. Defaults to `false` |
 
 `null` values are omitted from the written samplesheet.
 
