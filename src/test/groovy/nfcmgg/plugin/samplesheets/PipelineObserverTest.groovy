@@ -45,7 +45,9 @@ samplesheets:
     fields:
       sample:
       fastq_1:
+        expand: true
       fastq_2:
+        expand: true
       clusters:
         type: integer
 '''
